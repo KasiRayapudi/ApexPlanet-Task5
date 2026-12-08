@@ -1,0 +1,136 @@
+/* Custom Stylesheet for AI Resume Analyzer & ATS Optimizer */
+
+/* Theme variables and typography */
+:root {
+  --primary-color: #4f46e5; /* Indigo-600 */
+  --primary-hover: #4338ca; /* Indigo-700 */
+  --bg-color: #f9fafb; /* Gray-50 */
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: #111827;
+}
+
+/* Custom Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom Animations */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+
+.pulse-animation {
+  animation: pulse-ring 2s infinite ease-in-out;
+}
+
+/* Print Stylesheet for Professional Resume Export */
+@media print {
+  /* Hide interactive web UI components */
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+  
+  nav, 
+  aside,
+  header,
+  footer,
+  button,
+  .no-print,
+  .tab-buttons,
+  .editor-sidebar,
+  .toast-container,
+  #ats-sidebar {
+    display: none !important;
+  }
+
+  /* Make the print preview occupy full width & clear shadows */
+  main,
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Standard ATS-friendly resume formatting */
+  .resume-preview-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", Times, serif !important;
+    line-height: 1.35 !important;
+  }
+
+  .resume-preview-sheet h1 {
+    font-size: 20pt !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    margin-bottom: 4pt !important;
+  }
+
+  .resume-preview-sheet h2 {
+    font-size: 12pt !important;
+    font-weight: bold !important;
+    border-bottom: 1px solid #333333 !important;
+    margin-top: 10pt !important;
+    margin-bottom: 4pt !important;
+    text-transform: uppercase !important;
+    page-break-after: avoid;
+  }
+
+  .resume-preview-sheet h3 {
+    font-size: 11pt !important;
+    font-weight: bold !important;
+    margin-top: 4pt !important;
+    margin-bottom: 2pt !important;
+  }
+
+  .resume-preview-sheet p, 
+  .resume-preview-sheet li {
+    font-size: 10pt !important;
+    color: #000000 !important;
+  }
+
+  .resume-preview-sheet ul {
+    margin-left: 15px !important;
+    list-style-type: disc !important;
+  }
+
+  /* Prevent page-break issues on lists and headers */
+  .resume-section-item {
+    page-break-inside: avoid;
+  }
+}
+
+/* Custom CSS Progress Meter */
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.35s;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
